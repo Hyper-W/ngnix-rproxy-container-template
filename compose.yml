@@ -1,0 +1,15 @@
+services:
+    ngnix-rproxy:
+        container_name: ngnix-rproxy
+        image: nginx:alpine
+        ports:
+            - "8080:80"
+        environment:
+            - mapping_path=${mapping_path:-"/"}
+            - proxy_path=${proxy_path:-"http://example.com"}
+        volumes:
+            - type: bind
+              source: ./default.conf.template
+              target: /etc/nginx/templates/default.conf.template
+              read_only: true
+        restart: always
